@@ -3,790 +3,197 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>ROI Conversations — Sales Onboarding Simulation</title>
+<title>ROI Conversations - Sales Onboarding Simulation</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
 <style>
-  /* ── reset & base ── */
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-  :root {
-    --ink:      #1a1a1a;
-    --ink-2:    #4a4a4a;
-    --ink-3:    #888;
-    --surface:  #ffffff;
-    --surface-2:#f5f4f1;
-    --surface-3:#ede9e3;
-    --accent:   #2a5caa;
-    --accent-lt:#e8eef8;
-    --success:  #1a6e40;
-    --success-lt:#e6f4ec;
-    --warn:     #7a4f00;
-    --warn-lt:  #fdf3e0;
-    --danger:   #8b1a1a;
-    --danger-lt:#fdeaea;
-    --border:   #ddd8d0;
-    --radius:   10px;
-    --radius-lg:16px;
-    --serif:    'DM Serif Display', Georgia, serif;
-    --sans:     'DM Sans', system-ui, sans-serif;
-    --shadow:   0 2px 12px rgba(0,0,0,0.07);
-  }
-
-  html { font-size: 16px; }
-
-  body {
-    font-family: var(--sans);
-    background: var(--surface-2);
-    color: var(--ink);
-    min-height: 100vh;
-    line-height: 1.6;
-  }
-
-  /* ── layout ── */
-  .shell {
-    max-width: 720px;
-    margin: 0 auto;
-    padding: 2rem 1.25rem 4rem;
-  }
-
-  /* ── intro screen ── */
-  #intro-screen {
-    text-align: center;
-    padding: 3rem 1.5rem;
-    background: var(--surface);
-    border-radius: var(--radius-lg);
-    box-shadow: var(--shadow);
-  }
-
-  .intro-tag {
-    display: inline-block;
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--accent);
-    background: var(--accent-lt);
-    padding: 4px 14px;
-    border-radius: 20px;
-    margin-bottom: 1.25rem;
-  }
-
-  #intro-screen h1 {
-    font-family: var(--serif);
-    font-size: clamp(1.8rem, 5vw, 2.6rem);
-    color: var(--ink);
-    line-height: 1.2;
-    margin-bottom: 1rem;
-  }
-
-  #intro-screen h1 em {
-    font-style: italic;
-    color: var(--accent);
-  }
-
-  .intro-desc {
-    font-size: 15px;
-    color: var(--ink-2);
-    max-width: 520px;
-    margin: 0 auto 1.75rem;
-    line-height: 1.7;
-  }
-
-  .intro-cards {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-    gap: 12px;
-    margin-bottom: 2rem;
-    text-align: left;
-  }
-
-  .intro-card {
-    background: var(--surface-2);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 1rem;
-  }
-
-  .intro-card-icon {
-    font-size: 22px;
-    margin-bottom: 6px;
-  }
-
-  .intro-card-title {
-    font-size: 12px;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: var(--ink-3);
-    margin-bottom: 3px;
-  }
-
-  .intro-card-val {
-    font-size: 15px;
-    font-weight: 500;
-    color: var(--ink);
-  }
-
-  .learner-form {
-    display: flex;
-    gap: 10px;
-    max-width: 400px;
-    margin: 0 auto 1.5rem;
-    flex-wrap: wrap;
-    justify-content: center;
-  }
-
-  .learner-form input {
-    flex: 1;
-    min-width: 200px;
-    padding: 0.65rem 1rem;
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    font-family: var(--sans);
-    font-size: 14px;
-    background: var(--surface);
-    color: var(--ink);
-    outline: none;
-  }
-
-  .learner-form input:focus { border-color: var(--accent); }
-
-  .btn-primary {
-    display: inline-block;
-    padding: 0.75rem 2rem;
-    background: var(--accent);
-    color: #fff;
-    border: none;
-    border-radius: var(--radius);
-    font-family: var(--sans);
-    font-size: 15px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: background 0.15s, transform 0.1s;
-  }
-
-  .btn-primary:hover { background: #1d4a8a; }
-  .btn-primary:active { transform: scale(0.98); }
-
-  /* ── progress bar ── */
-  .progress-wrap {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 1.5rem;
-  }
-
-  .progress-track {
-    flex: 1;
-    height: 5px;
-    background: var(--surface-3);
-    border-radius: 4px;
-    overflow: hidden;
-  }
-
-  .progress-fill {
-    height: 100%;
-    background: var(--accent);
-    border-radius: 4px;
-    transition: width 0.4s ease;
-  }
-
-  .progress-label {
-    font-size: 12px;
-    color: var(--ink-3);
-    white-space: nowrap;
-  }
-
-  .module-badge {
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.07em;
-    text-transform: uppercase;
-    color: var(--accent);
-    background: var(--accent-lt);
-    padding: 3px 10px;
-    border-radius: 20px;
-  }
-
-  /* ── chat card ── */
-  .chat-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-lg);
-    padding: 1.25rem;
-    margin-bottom: 1.25rem;
-    box-shadow: var(--shadow);
-  }
-
-  .chat-context {
-    font-size: 11px;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.07em;
-    color: var(--ink-3);
-    padding-bottom: 0.75rem;
-    margin-bottom: 0.75rem;
-    border-bottom: 1px solid var(--border);
-  }
-
-  .message {
-    display: flex;
-    gap: 10px;
-    margin-bottom: 0.75rem;
-    align-items: flex-start;
-  }
-
-  .avatar {
-    width: 34px;
-    height: 34px;
-    border-radius: 50%;
-    flex-shrink: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.03em;
-  }
-
-  .avatar.client { background: var(--accent-lt); color: var(--accent); }
-  .avatar.me     { background: var(--success-lt); color: var(--success); }
-
-  .msg-inner { flex: 1; }
-
-  .msg-name {
-    font-size: 11px;
-    font-weight: 600;
-    color: var(--ink-3);
-    margin-bottom: 3px;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-  }
-
-  .bubble {
-    display: inline-block;
-    background: var(--surface-2);
-    border: 1px solid var(--border);
-    border-radius: 4px 12px 12px 12px;
-    padding: 0.65rem 0.9rem;
-    font-size: 14px;
-    line-height: 1.65;
-    color: var(--ink);
-    max-width: 90%;
-  }
-
-  .bubble.me-bubble {
-    background: var(--accent-lt);
-    border-color: #c5d5ef;
-    color: var(--ink);
-    border-radius: 12px 4px 12px 12px;
-    font-style: italic;
-  }
-
-  /* ── choices ── */
-  .prompt-label {
-    font-size: 13px;
-    color: var(--ink-2);
-    margin-bottom: 0.75rem;
-    font-weight: 500;
-  }
-
-  .choices { display: flex; flex-direction: column; gap: 9px; margin-bottom: 1rem; }
-
-  .choice-btn {
-    text-align: left;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 0.75rem 1rem;
-    font-family: var(--sans);
-    font-size: 14px;
-    color: var(--ink);
-    cursor: pointer;
-    transition: border-color 0.15s, background 0.15s;
-    line-height: 1.55;
-  }
-
-  .choice-btn:hover:not(:disabled) { border-color: var(--accent); background: var(--accent-lt); }
-  .choice-btn:disabled { cursor: default; }
-
-  .choice-letter {
-    display: inline-block;
-    width: 22px;
-    height: 22px;
-    border-radius: 50%;
-    background: var(--surface-3);
-    color: var(--ink-2);
-    font-size: 11px;
-    font-weight: 700;
-    text-align: center;
-    line-height: 22px;
-    margin-right: 8px;
-    flex-shrink: 0;
-  }
-
-  /* ── outcome ── */
-  .outcome-box {
-    border-radius: var(--radius);
-    padding: 0.85rem 1rem;
-    font-size: 14px;
-    line-height: 1.6;
-    margin-bottom: 0.85rem;
-  }
-
-  .outcome-box.good   { background: var(--success-lt); border-left: 3px solid var(--success); color: var(--success); }
-  .outcome-box.bad    { background: var(--danger-lt);  border-left: 3px solid var(--danger);  color: var(--danger); }
-  .outcome-box.ok     { background: var(--warn-lt);    border-left: 3px solid var(--warn);    color: var(--warn); }
-
-  .outcome-label {
-    font-size: 11px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.07em;
-    margin-bottom: 4px;
-    opacity: 0.75;
-  }
-
-  .tip-box {
-    background: var(--surface-2);
-    border-left: 2px solid var(--accent);
-    padding: 0.65rem 0.9rem;
-    font-size: 13px;
-    color: var(--ink-2);
-    margin-bottom: 1rem;
-    border-radius: 0 6px 6px 0;
-  }
-
-  /* ── free response ── */
-  .free-section {
-    margin-top: 1.25rem;
-  }
-
-  .free-label {
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--ink);
-    margin-bottom: 6px;
-  }
-
-  .free-sublabel {
-    font-size: 12px;
-    color: var(--ink-3);
-    margin-bottom: 0.75rem;
-    line-height: 1.5;
-  }
-
-  textarea {
-    width: 100%;
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 0.75rem 1rem;
-    font-family: var(--sans);
-    font-size: 14px;
-    color: var(--ink);
-    background: var(--surface);
-    resize: vertical;
-    min-height: 100px;
-    outline: none;
-    line-height: 1.6;
-    transition: border-color 0.15s;
-  }
-
-  textarea:focus { border-color: var(--accent); }
-
-  .submit-row {
-    display: flex;
-    gap: 10px;
-    align-items: center;
-    margin-top: 8px;
-    flex-wrap: wrap;
-  }
-
-  .btn-submit {
-    padding: 0.6rem 1.25rem;
-    background: var(--accent);
-    color: #fff;
-    border: none;
-    border-radius: var(--radius);
-    font-family: var(--sans);
-    font-size: 14px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: background 0.15s;
-  }
-
-  .btn-submit:hover { background: #1d4a8a; }
-  .btn-submit:disabled { background: var(--ink-3); cursor: default; }
-
-  .char-count {
-    font-size: 12px;
-    color: var(--ink-3);
-  }
-
-  .coaching-box {
-    margin-top: 1rem;
-    background: var(--surface-2);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 1rem;
-    font-size: 14px;
-    color: var(--ink);
-    line-height: 1.7;
-  }
-
-  .coaching-box .coach-label {
-    font-size: 11px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.07em;
-    color: var(--accent);
-    margin-bottom: 6px;
-  }
-
-  .thinking {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    color: var(--ink-3);
-    font-size: 13px;
-    font-style: italic;
-  }
-
-  .dot-pulse {
-    display: inline-flex;
-    gap: 3px;
-  }
-
-  .dot-pulse span {
-    width: 5px; height: 5px;
-    background: var(--ink-3);
-    border-radius: 50%;
-    animation: pulse 1.2s infinite;
-  }
-
-  .dot-pulse span:nth-child(2) { animation-delay: 0.2s; }
-  .dot-pulse span:nth-child(3) { animation-delay: 0.4s; }
-
-  @keyframes pulse {
-    0%, 80%, 100% { opacity: 0.2; transform: scale(0.8); }
-    40% { opacity: 1; transform: scale(1); }
-  }
-
-  /* ── nav buttons ── */
-  .nav-row {
-    display: flex;
-    gap: 10px;
-    margin-top: 1rem;
-  }
-
-  .btn-nav {
-    flex: 1;
-    padding: 0.65rem 1rem;
-    border-radius: var(--radius);
-    border: 1px solid var(--border);
-    background: var(--surface);
-    font-family: var(--sans);
-    font-size: 14px;
-    color: var(--ink);
-    cursor: pointer;
-    transition: background 0.15s;
-    font-weight: 500;
-  }
-
-  .btn-nav:hover { background: var(--surface-2); }
-
-  .btn-nav.primary {
-    background: var(--accent);
-    color: #fff;
-    border-color: var(--accent);
-  }
-
-  .btn-nav.primary:hover { background: #1d4a8a; }
-
-  /* ── scorecard ── */
-  #scorecard {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-lg);
-    box-shadow: var(--shadow);
-    padding: 2rem 1.5rem;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .score-header {
-    text-align: center;
-    margin-bottom: 2rem;
-  }
-
-  .score-header h2 {
-    font-family: var(--serif);
-    font-size: 2rem;
-    color: var(--ink);
-    margin-bottom: 0.25rem;
-  }
-
-  .score-pct {
-    font-size: 3.5rem;
-    font-weight: 700;
-    color: var(--accent);
-    line-height: 1;
-    margin-bottom: 0.5rem;
-  }
-
-  .score-msg {
-    font-size: 15px;
-    color: var(--ink-2);
-    max-width: 480px;
-    margin: 0 auto;
-    line-height: 1.6;
-  }
-
-  .scorecard-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin-bottom: 1.5rem;
-    font-size: 14px;
-  }
-
-  .scorecard-table th {
-    text-align: left;
-    font-size: 11px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.07em;
-    color: var(--ink-3);
-    padding: 6px 8px;
-    border-bottom: 1px solid var(--border);
-  }
-
-  .scorecard-table td {
-    padding: 10px 8px;
-    border-bottom: 1px solid var(--border);
-    vertical-align: top;
-    color: var(--ink);
-    line-height: 1.5;
-  }
-
-  .scorecard-table td.pts {
-    font-weight: 700;
-    text-align: center;
-    white-space: nowrap;
-  }
-
-  .pts.full  { color: var(--success); }
-  .pts.half  { color: var(--warn); }
-  .pts.zero  { color: var(--danger); }
-
-  .free-response-summary {
-    background: var(--surface-2);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 1rem;
-    margin-bottom: 1.5rem;
-  }
-
-  .frs-title {
-    font-size: 12px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.07em;
-    color: var(--ink-3);
-    margin-bottom: 0.75rem;
-  }
-
-  .frs-item {
-    margin-bottom: 0.75rem;
-    padding-bottom: 0.75rem;
-    border-bottom: 1px solid var(--border);
-  }
-
-  .frs-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
-
-  .frs-q {
-    font-size: 12px;
-    color: var(--ink-3);
-    margin-bottom: 3px;
-  }
-
-  .frs-a {
-    font-size: 13px;
-    color: var(--ink);
-    font-style: italic;
-  }
-
-  /* ── confetti ── */
-  #confetti-canvas {
-    position: fixed;
-    top: 0; left: 0;
-    width: 100%; height: 100%;
-    pointer-events: none;
-    z-index: 9999;
-  }
-
-  /* ── utility ── */
-  .hidden { display: none !important; }
-
-  .spinner {
-    display: inline-block;
-    width: 14px; height: 14px;
-    border: 2px solid var(--border);
-    border-top-color: var(--accent);
-    border-radius: 50%;
-    animation: spin 0.7s linear infinite;
-    vertical-align: middle;
-    margin-right: 6px;
-  }
-
-  @keyframes spin { to { transform: rotate(360deg); } }
-
-  .saving-toast {
-    position: fixed;
-    bottom: 1.5rem;
-    right: 1.5rem;
-    background: var(--ink);
-    color: #fff;
-    font-size: 13px;
-    padding: 0.6rem 1.1rem;
-    border-radius: 8px;
-    opacity: 0;
-    transition: opacity 0.3s;
-    z-index: 10000;
-    pointer-events: none;
-  }
-
-  .saving-toast.show { opacity: 1; }
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#1a1a1a;--ink-2:#4a4a4a;--ink-3:#888;
+  --surface:#ffffff;--surface-2:#f5f4f1;--surface-3:#ede9e3;
+  --accent:#2a5caa;--accent-lt:#e8eef8;
+  --success:#1a6e40;--success-lt:#e6f4ec;
+  --warn:#7a4f00;--warn-lt:#fdf3e0;
+  --danger:#8b1a1a;--danger-lt:#fdeaea;
+  --border:#ddd8d0;--radius:10px;--radius-lg:16px;
+  --serif:"DM Serif Display",Georgia,serif;
+  --sans:"DM Sans",system-ui,sans-serif;
+  --shadow:0 2px 12px rgba(0,0,0,0.07)
+}
+html{font-size:16px}
+body{font-family:var(--sans);background:var(--surface-2);color:var(--ink);min-height:100vh;line-height:1.6}
+.shell{max-width:720px;margin:0 auto;padding:2rem 1.25rem 4rem}
+#intro-screen{text-align:center;padding:3rem 1.5rem;background:var(--surface);border-radius:var(--radius-lg);box-shadow:var(--shadow)}
+.intro-tag{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);background:var(--accent-lt);padding:4px 14px;border-radius:20px;margin-bottom:1.25rem}
+#intro-screen h1{font-family:var(--serif);font-size:clamp(1.8rem,5vw,2.6rem);color:var(--ink);line-height:1.2;margin-bottom:1rem}
+#intro-screen h1 em{font-style:italic;color:var(--accent)}
+.intro-desc{font-size:15px;color:var(--ink-2);max-width:520px;margin:0 auto 1.75rem;line-height:1.7}
+.intro-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:1.5rem;text-align:left}
+.intro-card{background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius);padding:1rem}
+.intro-card-icon{font-size:22px;margin-bottom:6px}
+.intro-card-title{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-3);margin-bottom:3px}
+.intro-card-val{font-size:15px;font-weight:500;color:var(--ink)}
+.privacy-note{background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius);padding:.9rem 1.1rem;margin-bottom:1.25rem;font-size:13px;color:var(--ink-2);line-height:1.65;text-align:left;max-width:480px;margin-left:auto;margin-right:auto}
+.learner-form{display:flex;gap:10px;max-width:400px;margin:0 auto 1.5rem;flex-wrap:wrap;justify-content:center}
+.learner-form input{flex:1;min-width:200px;padding:.65rem 1rem;border:1px solid var(--border);border-radius:var(--radius);font-family:var(--sans);font-size:14px;background:var(--surface);color:var(--ink);outline:none}
+.learner-form input:focus{border-color:var(--accent)}
+.btn-primary{display:inline-block;padding:.75rem 2rem;background:var(--accent);color:#fff;border:none;border-radius:var(--radius);font-family:var(--sans);font-size:15px;font-weight:600;cursor:pointer;transition:background .15s,transform .1s}
+.btn-primary:hover{background:#1d4a8a}
+.btn-primary:active{transform:scale(.98)}
+.progress-wrap{display:flex;align-items:center;gap:12px;margin-bottom:1.5rem}
+.progress-track{flex:1;height:5px;background:var(--surface-3);border-radius:4px;overflow:hidden}
+.progress-fill{height:100%;background:var(--accent);border-radius:4px;transition:width .4s ease}
+.progress-label{font-size:12px;color:var(--ink-3);white-space:nowrap}
+.module-badge{font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--accent);background:var(--accent-lt);padding:3px 10px;border-radius:20px}
+.chat-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.25rem;margin-bottom:1.25rem;box-shadow:var(--shadow)}
+.chat-context{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--ink-3);padding-bottom:.75rem;margin-bottom:.75rem;border-bottom:1px solid var(--border)}
+.message{display:flex;gap:10px;margin-bottom:.75rem;align-items:flex-start}
+.avatar{width:34px;height:34px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;letter-spacing:.03em}
+.avatar.client{background:var(--accent-lt);color:var(--accent)}
+.avatar.me{background:var(--success-lt);color:var(--success)}
+.msg-inner{flex:1}
+.msg-name{font-size:11px;font-weight:600;color:var(--ink-3);margin-bottom:3px;text-transform:uppercase;letter-spacing:.04em}
+.bubble{display:inline-block;background:var(--surface-2);border:1px solid var(--border);border-radius:4px 12px 12px 12px;padding:.65rem .9rem;font-size:14px;line-height:1.65;color:var(--ink);max-width:90%}
+.bubble.me-bubble{background:var(--accent-lt);border-color:#c5d5ef;color:var(--ink);border-radius:12px 4px 12px 12px;font-style:italic}
+.prompt-label{font-size:13px;color:var(--ink-2);margin-bottom:.75rem;font-weight:500}
+.choices{display:flex;flex-direction:column;gap:9px;margin-bottom:1rem}
+.choice-btn{text-align:left;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:.75rem 1rem;font-family:var(--sans);font-size:14px;color:var(--ink);cursor:pointer;transition:border-color .15s,background .15s;line-height:1.55}
+.choice-btn:hover:not(:disabled){border-color:var(--accent);background:var(--accent-lt)}
+.choice-btn:disabled{cursor:default}
+.choice-letter{display:inline-block;width:22px;height:22px;border-radius:50%;background:var(--surface-3);color:var(--ink-2);font-size:11px;font-weight:700;text-align:center;line-height:22px;margin-right:8px;flex-shrink:0}
+.outcome-box{border-radius:var(--radius);padding:.85rem 1rem;font-size:14px;line-height:1.6;margin-bottom:.85rem}
+.outcome-box.good{background:var(--success-lt);border-left:3px solid var(--success);color:var(--success)}
+.outcome-box.bad{background:var(--danger-lt);border-left:3px solid var(--danger);color:var(--danger)}
+.outcome-box.ok{background:var(--warn-lt);border-left:3px solid var(--warn);color:var(--warn)}
+.outcome-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;margin-bottom:4px;opacity:.75}
+.tip-box{background:var(--surface-2);border-left:2px solid var(--accent);padding:.65rem .9rem;font-size:13px;color:var(--ink-2);margin-bottom:1rem;border-radius:0 6px 6px 0}
+.free-section{margin-top:1.25rem}
+.free-label{font-size:13px;font-weight:600;color:var(--ink);margin-bottom:6px}
+.free-sublabel{font-size:12px;color:var(--ink-3);margin-bottom:.75rem;line-height:1.5}
+textarea{width:100%;border:1px solid var(--border);border-radius:var(--radius);padding:.75rem 1rem;font-family:var(--sans);font-size:14px;color:var(--ink);background:var(--surface);resize:vertical;min-height:100px;outline:none;line-height:1.6;transition:border-color .15s}
+textarea:focus{border-color:var(--accent)}
+.submit-row{display:flex;gap:10px;align-items:center;margin-top:8px;flex-wrap:wrap}
+.btn-submit{padding:.6rem 1.25rem;background:var(--accent);color:#fff;border:none;border-radius:var(--radius);font-family:var(--sans);font-size:14px;font-weight:600;cursor:pointer;transition:background .15s}
+.btn-submit:hover{background:#1d4a8a}
+.char-count{font-size:12px;color:var(--ink-3)}
+.coaching-box{margin-top:1rem;background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius);padding:1rem;font-size:14px;color:var(--ink);line-height:1.7}
+.coaching-box .coach-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--accent);margin-bottom:6px}
+.nav-row{display:flex;gap:10px;margin-top:1rem}
+.btn-nav{flex:1;padding:.65rem 1rem;border-radius:var(--radius);border:1px solid var(--border);background:var(--surface);font-family:var(--sans);font-size:14px;color:var(--ink);cursor:pointer;transition:background .15s;font-weight:500}
+.btn-nav:hover{background:var(--surface-2)}
+.btn-nav.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn-nav.primary:hover{background:#1d4a8a}
+#scorecard{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);box-shadow:var(--shadow);padding:2rem 1.5rem;position:relative;overflow:hidden}
+.score-header{text-align:center;margin-bottom:2rem}
+.score-header h2{font-family:var(--serif);font-size:2rem;color:var(--ink);margin-bottom:.25rem}
+.score-pct{font-size:3.5rem;font-weight:700;color:var(--accent);line-height:1;margin-bottom:.5rem}
+.score-msg{font-size:15px;color:var(--ink-2);max-width:480px;margin:0 auto;line-height:1.6}
+.scorecard-table{width:100%;border-collapse:collapse;margin-bottom:1.5rem;font-size:14px}
+.scorecard-table th{text-align:left;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--ink-3);padding:6px 8px;border-bottom:1px solid var(--border)}
+.scorecard-table td{padding:10px 8px;border-bottom:1px solid var(--border);vertical-align:top;color:var(--ink);line-height:1.5}
+.scorecard-table td.pts{font-weight:700;text-align:center;white-space:nowrap}
+.pts.full{color:var(--success)}.pts.half{color:var(--warn)}.pts.zero{color:var(--danger)}
+.free-response-summary{background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius);padding:1rem;margin-bottom:1.5rem}
+.frs-title{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--ink-3);margin-bottom:.75rem}
+.frs-item{margin-bottom:.75rem;padding-bottom:.75rem;border-bottom:1px solid var(--border)}
+.frs-item:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
+.frs-q{font-size:12px;color:var(--ink-3);margin-bottom:3px}
+.frs-a{font-size:13px;color:var(--ink);font-style:italic}
+#confetti-canvas{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:9999}
+.hidden{display:none!important}
 </style>
 </head>
 <body>
-
 <canvas id="confetti-canvas"></canvas>
-<div class="saving-toast" id="toast"></div>
-
 <div class="shell">
 
-  <!-- ══ INTRO SCREEN ══ -->
-  <div id="intro-screen">
-    <div class="intro-tag">Module 3 · Sales Onboarding</div>
-    <h1>Your First Client Call:<br><em>Communicating ROI</em></h1>
-    <p class="intro-desc">
-      You're a new sales hire about to jump on your first solo client call with Marcus, a skeptical but open-minded operations manager. Your job is to help him see the real value of your solution — without overwhelming him or losing him to price objections.
-    </p>
-
-    <div class="intro-cards">
-      <div class="intro-card">
-        <div class="intro-card-icon">💬</div>
-        <div class="intro-card-title">Format</div>
-        <div class="intro-card-val">Choose your response + write your own</div>
-      </div>
-      <div class="intro-card">
-        <div class="intro-card-icon">🎯</div>
-        <div class="intro-card-title">Situations</div>
-        <div class="intro-card-val">4 real client moments</div>
-      </div>
-      <div class="intro-card">
-        <div class="intro-card-icon">🤖</div>
-        <div class="intro-card-title">Coaching</div>
-        <div class="intro-card-val">AI feedback on every response</div>
-      </div>
-      <div class="intro-card">
-        <div class="intro-card-icon">📊</div>
-        <div class="intro-card-title">Scorecard</div>
-        <div class="intro-card-val">Full results at the end</div>
-      </div>
-    </div>
-
-    <p style="font-size:13px; color:var(--ink-3); margin-bottom:1rem;">Enter your name so your instructor can review your scorecard.</p>
-    <div class="learner-form">
-      <input type="text" id="learner-name" placeholder="Your full name" autocomplete="name" />
-    </div>
-    <button class="btn-primary" onclick="startSim()">Start the simulation →</button>
+<div id="intro-screen">
+  <div class="intro-tag">Module 3 &middot; Sales Onboarding</div>
+  <h1>Your First Client Call:<br><em>Communicating ROI</em></h1>
+  <p class="intro-desc">You are a new sales hire about to jump on your first solo client call with Marcus, a skeptical but open-minded operations manager. Your job is to help him see the real value of your solution without overwhelming him or losing him to price objections.</p>
+  <div class="intro-cards">
+    <div class="intro-card"><div class="intro-card-icon">&#128172;</div><div class="intro-card-title">Format</div><div class="intro-card-val">Choose your response + write your own</div></div>
+    <div class="intro-card"><div class="intro-card-icon">&#127919;</div><div class="intro-card-title">Situations</div><div class="intro-card-val">4 real client moments</div></div>
+    <div class="intro-card"><div class="intro-card-icon">&#128172;</div><div class="intro-card-title">Coaching</div><div class="intro-card-val">Feedback on every response</div></div>
+    <div class="intro-card"><div class="intro-card-icon">&#128202;</div><div class="intro-card-title">Scorecard</div><div class="intro-card-val">Full results at the end</div></div>
   </div>
-
-  <!-- ══ SIMULATION SCREEN ══ -->
-  <div id="sim-screen" class="hidden">
-    <div class="progress-wrap">
-      <span class="module-badge">Module 3</span>
-      <div class="progress-track">
-        <div class="progress-fill" id="prog-fill" style="width:0%"></div>
-      </div>
-      <span class="progress-label" id="prog-label">1 / 4</span>
-    </div>
-    <div id="step-area"></div>
+  <div class="privacy-note">
+    <strong style="display:block;margin-bottom:4px;color:var(--ink)">A quick note before you begin</strong>
+    Only your first name or nickname is collected &mdash; no email, last name, or any other personal information. Your responses are shared with your instructor for coaching and may be used anonymously to improve this training.
   </div>
-
-  <!-- ══ SCORECARD SCREEN ══ -->
-  <div id="scorecard" class="hidden"></div>
-
+  <div class="learner-form">
+    <input type="text" id="learner-name" placeholder="First name or nickname" autocomplete="given-name" maxlength="40" />
+  </div>
+  <button class="btn-primary" onclick="startSim()">Start the simulation &rarr;</button>
 </div>
 
-<script>
-// ── CONFIG ──────────────────────────────────────────────────────────────
-const WEBHOOK_URL = "YOUR_APPS_SCRIPT_WEBHOOK_URL_HERE";
+<div id="sim-screen" class="hidden">
+  <div class="progress-wrap">
+    <span class="module-badge">Module 3</span>
+    <div class="progress-track"><div class="progress-fill" id="prog-fill" style="width:0%"></div></div>
+    <span class="progress-label" id="prog-label">1 / 4</span>
+  </div>
+  <div id="step-area"></div>
+</div>
 
-// ── DATA ─────────────────────────────────────────────────────────────────
+<div id="scorecard" class="hidden"></div>
+
+</div>
+<script>
+const WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbxxA2rSxTXHariptLCji1OxD-oPcYumC8ZOBbUn0W5P3qe-MI4ClMt_NyNWVmvDuSyj3g/exec";
+
 const steps = [
   {
     id: "s1",
     context: "Monday, 10:00 AM — your first solo client call",
-    clientMessages: [
-      { name: "Marcus Chen", text: "Hi, thanks for reaching out. I've heard a bit about your service but I'm not sure it's worth the investment right now. We're watching every dollar." }
-    ],
+    clientMessages: [{ name: "Marcus Chen", text: "Hi, thanks for reaching out. I have heard a bit about your service but I am not sure it is worth the investment right now. We are watching every dollar." }],
     prompt: "Marcus is skeptical about cost. How do you open your ROI conversation?",
     freeQ: "In your own words, why is it important to address a client's cost concern before jumping into your pitch?",
     choices: [
-      { label:"A", text:'"I totally understand — that\'s exactly why I want to walk you through the numbers. Most of our clients see a return in the first 90 days."', quality:"good", outcome:"Marcus leans in. Leading with a concrete timeframe and validating his concern builds trust immediately.", type:"good", tip:"Validating the concern before pivoting to value is a key consultative selling move.", points:2 },
-      { label:"B", text:'"Our platform is actually very affordable compared to competitors — let me send you a pricing sheet."', quality:"bad", outcome:"Marcus seems unmoved. Jumping to pricing comparisons puts the focus back on cost, not value.", type:"bad", tip:"Avoid leading with price comparisons early — first help the client see what they'd gain.", points:0 },
-      { label:"C", text:'"I hear you. Before we talk numbers, can I ask — what\'s costing you the most time or money right now?"', quality:"good", outcome:"Marcus starts talking about his team\'s inefficiencies. You\'ve shifted into discovery mode and earned his attention.", type:"good", tip:"Asking a discovery question before presenting ROI helps you tailor the value story to what actually matters to them.", points:2 }
+      { label:"A", text:"I totally understand — that is exactly why I want to walk you through the numbers. Most of our clients see a return in the first 90 days.", quality:"good", outcome:"Marcus leans in. Leading with a concrete timeframe and validating his concern builds trust immediately.", type:"good", tip:"Validating the concern before pivoting to value is a key consultative selling move.", points:2 },
+      { label:"B", text:"Our platform is actually very affordable compared to competitors — let me send you a pricing sheet.", quality:"bad", outcome:"Marcus seems unmoved. Jumping to pricing comparisons puts the focus back on cost, not value.", type:"bad", tip:"Avoid leading with price comparisons early — first help the client see what they would gain.", points:0 },
+      { label:"C", text:"I hear you. Before we talk numbers, can I ask — what is costing you the most time or money right now?", quality:"good", outcome:"Marcus starts talking about his team's inefficiencies. You have shifted into discovery mode and earned his attention.", type:"good", tip:"Asking a discovery question before presenting ROI helps you tailor the value story to what actually matters to them.", points:2 }
     ]
   },
   {
     id: "s2",
     context: "Marcus has shared that his team wastes hours each week on manual reporting",
-    clientMessages: [
-      { name: "Marcus Chen", text: "We probably spend 6–8 hours a week just pulling reports by hand. It's frustrating but I don't know if your tool actually fixes that." }
-    ],
+    clientMessages: [{ name: "Marcus Chen", text: "We probably spend 6 to 8 hours a week just pulling reports by hand. It is frustrating but I do not know if your tool actually fixes that." }],
     prompt: "How do you connect your solution's value to his specific pain point?",
-    freeQ: "Write a one or two sentence ROI statement connecting the 6–8 hours of manual reporting to the value your solution provides.",
+    freeQ: "Write a one or two sentence ROI statement connecting the 6 to 8 hours of manual reporting to the value your solution provides.",
     choices: [
-      { label:"A", text:'"Our automation feature eliminates manual reporting entirely — most teams get those hours back in the first week."', quality:"good", outcome:"Marcus asks a follow-up. Connecting the feature directly to his stated problem makes the ROI feel real and personal.", type:"good", tip:"Naming the client's specific pain, then linking your solution to it, makes ROI concrete instead of theoretical.", points:2 },
-      { label:"B", text:'"We have a full suite of reporting tools — dashboards, exports, custom views. There\'s a lot to cover in a demo."', quality:"ok", outcome:"Marcus nods politely but isn\'t energized. Listing features without tying them to his problem misses the mark.", type:"ok", tip:"Features impress — but benefits tied to the client\'s specific situation persuade.", points:1 },
-      { label:"C", text:'"That\'s a big time drain. If we could give your team 6–8 hours back each week, what would that mean for your business?"', quality:"good", outcome:"Marcus starts doing the math out loud. You\'ve helped him calculate his own ROI — that\'s more powerful than you doing it for him.", type:"good", tip:"Asking the client to quantify value themselves creates buy-in that no pitch can replicate.", points:2 }
+      { label:"A", text:"Our automation feature eliminates manual reporting entirely — most teams get those hours back in the first week.", quality:"good", outcome:"Marcus asks a follow-up. Connecting the feature directly to his stated problem makes the ROI feel real and personal.", type:"good", tip:"Naming the client's specific pain, then linking your solution to it, makes ROI concrete instead of theoretical.", points:2 },
+      { label:"B", text:"We have a full suite of reporting tools — dashboards, exports, custom views. There is a lot to cover in a demo.", quality:"ok", outcome:"Marcus nods politely but is not energized. Listing features without tying them to his problem misses the mark.", type:"ok", tip:"Features impress — but benefits tied to the client's specific situation persuade.", points:1 },
+      { label:"C", text:"That is a big time drain. If we could give your team 6 to 8 hours back each week, what would that mean for your business?", quality:"good", outcome:"Marcus starts doing the math out loud. You have helped him calculate his own ROI — that is more powerful than you doing it for him.", type:"good", tip:"Asking the client to quantify value themselves creates buy-in that no pitch can replicate.", points:2 }
     ]
   },
   {
     id: "s3",
     context: "The conversation is going well — Marcus pushes back on the monthly cost",
-    clientMessages: [
-      { name: "Marcus Chen", text: "I get that it saves time, but honestly the monthly cost still feels steep. I'm not sure I can justify it to my boss." }
-    ],
+    clientMessages: [{ name: "Marcus Chen", text: "I get that it saves time, but honestly the monthly cost still feels steep. I am not sure I can justify it to my boss." }],
     prompt: "Marcus needs help making the internal case. How do you respond?",
     freeQ: "How would you help Marcus calculate a simple cost-of-inaction number he could bring to his boss? Walk through your thinking.",
     choices: [
-      { label:"A", text:'"Let\'s put it in terms your boss will understand: 8 hours a week at your average hourly cost — what does that come to per month?"', quality:"good", outcome:"Marcus grabs a pen. Walking him through a cost-of-inaction calculation gives him language to use upward.", type:"good", tip:"Helping a client build the internal business case is one of the most valuable things a sales rep can do.", points:2 },
-      { label:"B", text:'"We do offer a discount for annual contracts — I can check what\'s available."', quality:"bad", outcome:"Marcus is slightly more interested but the conversation shifts back to price. You\'ve trained him to wait for discounts.", type:"bad", tip:"Offering discounts too early undermines the value you\'ve been building. Hold your ground on ROI first.", points:0 },
-      { label:"C", text:'"That makes sense — a lot of our clients need to justify it internally. Would it help if I put together a one-page summary of the time savings for you to share?"', quality:"good", outcome:'Marcus says yes immediately. Offering a tailored leave-behind shows you\'re a partner, not just a seller.', type:"good", tip:"Offering to help with internal justification positions you as a trusted advisor rather than a vendor.", points:2 }
+      { label:"A", text:"Let us put it in terms your boss will understand: 8 hours a week at your average hourly cost — what does that come to per month?", quality:"good", outcome:"Marcus grabs a pen. Walking him through a cost-of-inaction calculation gives him language to use upward.", type:"good", tip:"Helping a client build the internal business case is one of the most valuable things a sales rep can do.", points:2 },
+      { label:"B", text:"We do offer a discount for annual contracts — I can check what is available.", quality:"bad", outcome:"Marcus is slightly more interested but the conversation shifts back to price. You have trained him to wait for discounts.", type:"bad", tip:"Offering discounts too early undermines the value you have been building. Hold your ground on ROI first.", points:0 },
+      { label:"C", text:"That makes sense — a lot of our clients need to justify it internally. Would it help if I put together a one-page summary of the time savings for you to share?", quality:"good", outcome:"Marcus says yes immediately. Offering a tailored leave-behind shows you are a partner, not just a seller.", type:"good", tip:"Offering to help with internal justification positions you as a trusted advisor rather than a vendor.", points:2 }
     ]
   },
   {
     id: "s4",
     context: "Marcus is nearly convinced — one final concern surfaces",
-    clientMessages: [
-      { name: "Marcus Chen", text: "This all sounds good but we've tried tools before that took months to implement and the team never actually used them. How is this different?" }
-    ],
+    clientMessages: [{ name: "Marcus Chen", text: "This all sounds good but we have tried tools before that took months to implement and the team never actually used them. How is this different?" }],
     prompt: "This is a risk objection, not a cost one. How do you address it?",
     freeQ: "Marcus is worried about adoption failure. What would you say to directly address that fear — and what evidence or process would you offer?",
     choices: [
-      { label:"A", text:'"That\'s a really valid concern. Most of our clients are fully onboarded in under two weeks, and we assign a dedicated success rep to make sure adoption actually happens."', quality:"good", outcome:"Marcus visibly relaxes. Acknowledging the risk and giving a specific, credible answer clears the final hurdle.", type:"good", tip:"Acknowledging an objection as valid before addressing it shows confidence and builds credibility.", points:2 },
-      { label:"B", text:'"Our tool is super intuitive — it\'s really different from anything else out there. People love it."', quality:"bad", outcome:"Marcus looks unconvinced. Vague reassurances don\'t address the specific fear of past failed rollouts.", type:"bad", tip:"Generic positivity without specifics rarely overcomes a concrete objection based on past experience.", points:0 },
-      { label:"C", text:'"I hear that — can I ask what went wrong with the last tool? That\'ll help me explain exactly what we do differently."', quality:"good", outcome:"Marcus opens up about a past failure. Now you can address the real fear with a targeted, specific answer.", type:"good", tip:"Asking a discovery question during objection handling shows you\'re solving the real problem, not just countering the surface.", points:2 }
+      { label:"A", text:"That is a really valid concern. Most of our clients are fully onboarded in under two weeks, and we assign a dedicated success rep to make sure adoption actually happens.", quality:"good", outcome:"Marcus visibly relaxes. Acknowledging the risk and giving a specific, credible answer clears the final hurdle.", type:"good", tip:"Acknowledging an objection as valid before addressing it shows confidence and builds credibility.", points:2 },
+      { label:"B", text:"Our tool is super intuitive — it is really different from anything else out there. People love it.", quality:"bad", outcome:"Marcus looks unconvinced. Vague reassurances do not address the specific fear of past failed rollouts.", type:"bad", tip:"Generic positivity without specifics rarely overcomes a concrete objection based on past experience.", points:0 },
+      { label:"C", text:"I hear that — can I ask what went wrong with the last tool? That will help me explain exactly what we do differently.", quality:"good", outcome:"Marcus opens up about a past failure. Now you can address the real fear with a targeted, specific answer.", type:"good", tip:"Asking a discovery question during objection handling shows you are solving the real problem, not just countering the surface.", points:2 }
     ]
   }
 ];
 
-// ── STATE ─────────────────────────────────────────────────────────────────
 let learnerName = "";
 let currentStep = 0;
 let selectedChoices = [];
@@ -795,389 +202,265 @@ let coachingFeedback = [];
 let choicePoints = [];
 let freeResponseSubmitted = [];
 
-// ── HELPERS ───────────────────────────────────────────────────────────────
-function $(id) { return document.getElementById(id); }
+function $(id){ return document.getElementById(id); }
+function initials(name){ return name.split(" ").slice(0,2).map(function(w){return w[0];}).join("").toUpperCase(); }
 
-function showToast(msg) {
-  const t = $("toast");
-  t.textContent = msg;
-  t.classList.add("show");
-  setTimeout(() => t.classList.remove("show"), 3000);
-}
-
-function initials(name) {
-  return name.split(" ").slice(0,2).map(w=>w[0]).join("").toUpperCase();
-}
-
-// ── START ─────────────────────────────────────────────────────────────────
-function startSim() {
+function startSim(){
   learnerName = ($("learner-name").value || "Learner").trim();
   $("intro-screen").classList.add("hidden");
   $("sim-screen").classList.remove("hidden");
   renderStep();
 }
 
-// ── RENDER STEP ───────────────────────────────────────────────────────────
-function renderStep() {
-  const s = steps[currentStep];
-  const pct = (currentStep / steps.length) * 100;
+function renderStep(){
+  var s = steps[currentStep];
+  var pct = (currentStep / steps.length) * 100;
   $("prog-fill").style.width = pct + "%";
   $("prog-label").textContent = (currentStep + 1) + " / " + steps.length;
 
-  const chosen = selectedChoices[currentStep];
-  const frSubmitted = freeResponseSubmitted[currentStep];
+  var chosen = selectedChoices[currentStep];
+  var frSubmitted = freeResponseSubmitted[currentStep];
 
-  let html = `<div class="chat-card">`;
-  html += `<div class="chat-context">${s.context}</div>`;
+  var html = '<div class="chat-card">';
+  html += '<div class="chat-context">' + s.context + '</div>';
 
-  s.clientMessages.forEach(m => {
-    html += `<div class="message">
-      <div class="avatar client">${initials(m.name)}</div>
-      <div class="msg-inner">
-        <div class="msg-name">${m.name}</div>
-        <div class="bubble">${m.text}</div>
-      </div>
-    </div>`;
+  s.clientMessages.forEach(function(m){
+    html += '<div class="message"><div class="avatar client">' + initials(m.name) + '</div><div class="msg-inner"><div class="msg-name">' + m.name + '</div><div class="bubble">' + m.text + '</div></div></div>';
   });
 
-  if (chosen !== undefined) {
-    const c = s.choices[chosen];
-    html += `<div class="message" style="justify-content:flex-end; flex-direction:row-reverse;">
-      <div class="avatar me">YOU</div>
-      <div class="msg-inner" style="text-align:right;">
-        <div class="msg-name" style="text-align:right;">You</div>
-        <div class="bubble me-bubble">${c.text}</div>
-      </div>
-    </div>`;
+  if(chosen !== undefined){
+    var c = s.choices[chosen];
+    html += '<div class="message" style="justify-content:flex-end;flex-direction:row-reverse;"><div class="avatar me">YOU</div><div class="msg-inner" style="text-align:right;"><div class="msg-name" style="text-align:right;">You</div><div class="bubble me-bubble">' + c.text + '</div></div></div>';
   }
+  html += '</div>';
 
-  html += `</div>`; // end chat-card
-
-  // choices
-  if (chosen === undefined) {
-    html += `<p class="prompt-label">${s.prompt}</p>`;
-    html += `<div class="choices">`;
-    s.choices.forEach((c, i) => {
-      html += `<button class="choice-btn" onclick="choose(${i})">
-        <span class="choice-letter">${c.label}</span>${c.text}
-      </button>`;
+  if(chosen === undefined){
+    html += '<p class="prompt-label">' + s.prompt + '</p><div class="choices">';
+    s.choices.forEach(function(c,i){
+      html += '<button class="choice-btn" onclick="choose(' + i + ')"><span class="choice-letter">' + c.label + '</span>' + c.text + '</button>';
     });
-    html += `</div>`;
+    html += '</div>';
   } else {
-    // outcome
-    const c = s.choices[chosen];
-    const typeLabel = c.type === "good" ? "Strong move" : c.type === "bad" ? "Missed the mark" : "Partial credit";
-    html += `<div class="outcome-box ${c.type}">
-      <div class="outcome-label">${typeLabel}</div>
-      ${c.outcome}
-    </div>`;
-    html += `<div class="tip-box"><strong>Coaching tip:</strong> ${c.tip}</div>`;
+    var c = s.choices[chosen];
+    var typeLabel = c.type === "good" ? "Strong move" : c.type === "bad" ? "Missed the mark" : "Partial credit";
+    html += '<div class="outcome-box ' + c.type + '"><div class="outcome-label">' + typeLabel + '</div>' + c.outcome + '</div>';
+    html += '<div class="tip-box"><strong>Coaching tip:</strong> ' + c.tip + '</div>';
+    html += '<div class="free-section"><div class="free-label">Now write your own response</div><div class="free-sublabel">' + s.freeQ + '</div>';
 
-    // free response
-    html += `<div class="free-section">
-      <div class="free-label">Now write your own response</div>
-      <div class="free-sublabel">${s.freeQ}</div>`;
-
-    if (!frSubmitted) {
-      html += `<textarea id="free-input" placeholder="Type your response here..." onkeyup="updateCharCount()">${freeResponses[currentStep] || ""}</textarea>
-      <div class="submit-row">
-        <button class="btn-submit" id="submit-btn" onclick="submitFreeResponse()">Get coaching →</button>
-        <span class="char-count" id="char-count">0 characters</span>
-      </div>`;
+    if(!frSubmitted){
+      html += '<textarea id="free-input" placeholder="Type your response here..." onkeyup="updateCharCount()">' + (freeResponses[currentStep] || "") + '</textarea>';
+      html += '<div class="submit-row"><button class="btn-submit" onclick="submitFreeResponse()">Get coaching &rarr;</button><span class="char-count" id="char-count">0 characters</span></div>';
     } else {
-      html += `<div style="background:var(--surface-2); border:1px solid var(--border); border-radius:var(--radius); padding:0.75rem 1rem; font-size:14px; color:var(--ink); font-style:italic; margin-bottom:0.75rem;">${freeResponses[currentStep]}</div>`;
+      html += '<div style="background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius);padding:.75rem 1rem;font-size:14px;color:var(--ink);font-style:italic;margin-bottom:.75rem;">' + freeResponses[currentStep] + '</div>';
     }
 
-    // coaching output
-    if (frSubmitted && coachingFeedback[currentStep]) {
-      html += `<div class="coaching-box">
-        <div class="coach-label">AI Coaching Feedback</div>
-        <div id="coaching-text-${currentStep}">${coachingFeedback[currentStep]}</div>
-      </div>`;
-    } else if (frSubmitted) {
-      html += `<div class="coaching-box"><div class="thinking"><div class="dot-pulse"><span></span><span></span><span></span></div> Getting your coaching feedback...</div></div>`;
+    if(frSubmitted && coachingFeedback[currentStep]){
+      html += '<div class="coaching-box"><div class="coach-label">Coaching Feedback</div>' + coachingFeedback[currentStep] + '</div>';
     }
 
-    html += `</div>`; // end free-section
+    html += '</div>';
 
-    // nav
-    if (frSubmitted) {
-      html += `<div class="nav-row">`;
-      if (currentStep > 0) html += `<button class="btn-nav" onclick="goBack()">← Back</button>`;
-      html += `<button class="btn-nav primary" id="next-btn" onclick="nextStep()">${currentStep < steps.length - 1 ? "Next situation →" : "See my scorecard →"}</button>`;
-      html += `</div>`;
+    if(frSubmitted){
+      html += '<div class="nav-row">';
+      if(currentStep > 0) html += '<button class="btn-nav" onclick="goBack()">&larr; Back</button>';
+      html += '<button class="btn-nav primary" onclick="nextStep()">' + (currentStep < steps.length - 1 ? "Next situation &rarr;" : "See my scorecard &rarr;") + '</button>';
+      html += '</div>';
     }
   }
 
   $("step-area").innerHTML = html;
-
-  if (chosen !== undefined && !frSubmitted) {
-    updateCharCount();
-  }
+  if(chosen !== undefined && !frSubmitted) updateCharCount();
 }
 
-// ── CHOICE ────────────────────────────────────────────────────────────────
-function choose(idx) {
+function choose(idx){
   selectedChoices[currentStep] = idx;
   choicePoints[currentStep] = steps[currentStep].choices[idx].points;
   renderStep();
 }
 
-// ── FREE RESPONSE ─────────────────────────────────────────────────────────
-function updateCharCount() {
-  const ta = $("free-input");
-  if (ta) $("char-count").textContent = ta.value.length + " characters";
+function updateCharCount(){
+  var ta = $("free-input");
+  if(ta) $("char-count").textContent = ta.value.length + " characters";
 }
 
-async function submitFreeResponse() {
-  const ta = $("free-input");
-  const text = (ta ? ta.value : "").trim();
-  if (text.length < 15) {
-    ta.style.borderColor = "var(--danger)";
-    setTimeout(() => ta.style.borderColor = "", 1500);
-    return;
-  }
+function submitFreeResponse(){
+  var ta = $("free-input");
+  var text = (ta ? ta.value : "").trim();
+  if(text.length < 15){ ta.style.borderColor = "var(--danger)"; setTimeout(function(){ ta.style.borderColor = ""; }, 1500); return; }
   freeResponses[currentStep] = text;
   freeResponseSubmitted[currentStep] = true;
+  getCoaching(currentStep, text);
   renderStep();
-  await getCoaching(currentStep, text);
 }
 
-async function getCoaching(stepIdx, response) {
-  const s = steps[stepIdx];
-  const chosen = selectedChoices[stepIdx];
-  const choiceText = s.choices[chosen].text;
-  const choiceType = s.choices[chosen].type;
+function getCoaching(stepIdx, response){
+  var r = response.toLowerCase();
+  var choiceType = steps[stepIdx].choices[selectedChoices[stepIdx]].type;
 
-  const systemPrompt = `You are a supportive sales coach giving feedback to a new sales hire practicing ROI conversations. Be encouraging, specific, and practical. Keep feedback to 3–4 sentences. Do not use bullet points. Speak directly to the learner as "you".`;
+  var feedback = [
+    function(r, ct){
+      var hasTrust = /trust|listen|hear|acknowledge|valid|concern|feel|understand|rapport/.test(r);
+      var hasValue = /value|benefit|roi|return|outcome|result/.test(r);
+      var hasPitch = /pitch|feature|price|product|sell|demo|present/.test(r);
+      var len = r.trim().split(/\s+/).length;
+      if(ct === "good" && hasTrust && hasValue && len >= 20) return "Strong response. You correctly identified that acknowledging the concern first builds the trust needed for a value conversation — that is the core of consultative selling. You could make it even sharper by naming a specific consequence of skipping that step. One line to try: When a client raises cost early, it usually means they have not yet seen enough value — jumping to your pitch skips the step that would actually change their mind.";
+      if(hasTrust && !hasValue) return "You picked up on the trust and listening angle, which is exactly right. The next layer to add is connecting that trust-building step to the value conversation that follows — a client who feels heard is far more open to hearing about ROI. Try adding: A client who feels dismissed on cost will resist every value point you make afterward.";
+      if(hasValue && !hasTrust) return "You understood that this is about setting up a value conversation, which is solid. What is missing is the human side — clients raise cost concerns because they are nervous, not just skeptical. Acknowledging that emotion before pivoting to value is what separates a good rep from a great one.";
+      if(hasPitch) return "Watch out — your response still has some pitch-first thinking. The whole point of pausing on the cost concern is to listen before presenting anything. Try reframing around what happens when you do not pause: the client stops listening and just waits for the call to end.";
+      if(len < 15) return "Your response is a bit brief — push your thinking further. Why does addressing the concern first actually work? What does it signal to the client? Even one concrete sentence about the psychology behind it would strengthen this significantly.";
+      return "You are on the right track. The key insight to land more clearly is that addressing a cost concern first is less about the cost itself and more about showing the client you are paying attention. Clients who feel heard are dramatically more open to a value conversation.";
+    },
+    function(r, ct){
+      var hasHours = /hour|time|week|manual|report/.test(r);
+      var hasMath = /cost|dollar|\$|rate|month|year|annual|calculat|multipl|wage|salary|pay/.test(r);
+      var hasFeature = /automat|eliminat|replac|solution|tool|platform|software/.test(r);
+      var len = r.trim().split(/\s+/).length;
+      if(hasHours && hasMath && hasFeature && len >= 20) return "Excellent ROI statement. You connected the specific time loss to a dollar value and tied it back to your solution — that is the formula. To make it even more compelling, end with what Marcus's team could do with those recovered hours. ROI lands harder when it is about possibility, not just loss prevention.";
+      if(hasHours && hasFeature && !hasMath) return "Good — you linked the time problem to your solution, which is the right structure. What is missing is the financial bridge. Six to eight hours a week sounds like an inconvenience; multiplied by an hourly rate across a year, it becomes a business case. Add even a rough number: at $40 per hour, that is over $17,000 a year in manual work.";
+      if(hasMath && !hasHours) return "You went straight to the financial framing, which shows good instincts. Make sure you anchor it to Marcus's specific number first — 6 to 8 hours — before doing the math. Clients trust ROI statements more when they recognize their own words in them.";
+      if(len < 15) return "Your ROI statement needs more to stand on its own. A strong one has three parts: the client's specific pain, the dollar or time value of that pain, and your solution as the bridge. Try building it out with all three pieces.";
+      return "You have the right ingredients but they need to be assembled more tightly. A strong ROI statement follows this pattern: here is what it is costing you, here is how we fix it, here is what you get back. The more specific the numbers, the more credible the claim.";
+    },
+    function(r, ct){
+      var hasSteps = /step|walk|break|calculat|formula|multipl|math|figure/.test(r);
+      var hasHours = /hour|8|six|eight|week/.test(r);
+      var hasRate = /rate|wage|salary|pay|\$|dollar|cost per/.test(r);
+      var hasYear = /year|annual|month|52|12/.test(r);
+      var hasBoss = /boss|leadership|decision|present|justify|internal|stakeholder/.test(r);
+      var len = r.trim().split(/\s+/).length;
+      if(hasSteps && hasHours && hasRate && hasYear) return "This is a strong cost-of-inaction walkthrough. You laid out the math in a way Marcus could actually replicate with his boss — that is the goal. One refinement: after landing the annual number, add a comparison line that puts your subscription cost next to it. When the cost of inaction is clearly larger than the solution price, the decision almost makes itself.";
+      if(hasHours && hasRate && !hasYear) return "Good instincts on the calculation. Make sure you take it all the way to an annual number — a boss hearing $1,300 a month thinks about this quarter; hearing $16,000 a year thinks about the budget. Always annualize it.";
+      if(hasBoss && !hasRate) return "You understood that this is about helping Marcus make an internal case. What is missing is the actual math. Walk through the numbers: hours per week times hourly rate times 52 weeks equals annual cost of doing nothing. Marcus does not need talking points — he needs a number.";
+      if(len < 20) return "This response needs more depth. Walk through the actual calculation step by step: start with 8 hours, attach an hourly cost, multiply by 52 weeks, and compare the result to your annual subscription price. That process is what gives Marcus something concrete to bring to his boss.";
+      return "You are thinking in the right direction. To sharpen this, make sure your answer is something Marcus could literally repeat in a meeting. The best cost-of-inaction walkthrough ends with two numbers side by side: what inaction costs per year, and what your solution costs per year.";
+    },
+    function(r, ct){
+      var hasAck = /understand|hear|valid|acknowledge|concern|fair|right|past|before/.test(r);
+      var hasProcess = /process|onboard|implement|week|timeline|step|plan|support/.test(r);
+      var hasSpecific = /two week|14 day|dedicate|success rep|check|30|60|90|follow/.test(r);
+      var hasFear = /adopt|use|team|buy.in|change|resistan|rollout|fail/.test(r);
+      var len = r.trim().split(/\s+/).length;
+      if(hasAck && hasProcess && hasSpecific) return "This is a strong objection response. You acknowledged the past experience, named the real fear, and gave Marcus something specific enough to believe. The only thing to add is a proof point — even one example of a client who had the same fear and a different outcome would make this airtight.";
+      if(hasProcess && hasSpecific && !hasAck) return "Your process details are strong and specific. What is missing is the acknowledgment upfront. If you jump straight to here is what we do differently without first validating that his fear is legitimate, it can feel like you are brushing past his concern. One sentence of acknowledgment before your process answer makes the whole thing land better.";
+      if(hasAck && !hasSpecific) return "You acknowledged the fear well and showed empathy. Now you need to back it up with specifics — vague reassurances do not overcome an objection rooted in real experience. Give Marcus something concrete: a timeline, a named support role, a check-in cadence.";
+      if(len < 20) return "This response needs more substance. An objection based on past failure is one of the hardest to overcome briefly — Marcus needs to see a real process, not just reassurance. Describe exactly what happens after someone signs: what does week one look like, who supports the team, and how do you measure adoption.";
+      return "You are addressing the right concern. To make it stronger, structure your answer in two parts: first, validate that past failures are usually about rollout not technology; second, walk through your specific onboarding process so Marcus can picture it happening.";
+    }
+  ];
 
-  const userPrompt = `The learner is practicing communicating ROI on a first client call.
-
-Situation: ${s.context}
-Client said: "${s.clientMessages[0].text}"
-Discussion question: "${s.freeQ}"
-Learner's written response: "${response}"
-They also chose a multiple choice response that was rated: ${choiceType}.
-
-Give them specific, constructive coaching on their written response. Note what was strong, what could be sharper, and one concrete thing they could say differently.`;
-
-  try {
-    const res = await fetch("https://api.anthropic.com/v1/messages", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        model: "claude-sonnet-4-20250514",
-        max_tokens: 1000,
-        system: systemPrompt,
-        messages: [{ role: "user", content: userPrompt }]
-      })
-    });
-    const data = await res.json();
-    const feedback = data.content?.find(b => b.type === "text")?.text || "Feedback unavailable.";
-    coachingFeedback[stepIdx] = feedback;
-  } catch(e) {
-    coachingFeedback[stepIdx] = "Coaching feedback could not be loaded. Please check your connection and try again.";
-  }
-
-  if (currentStep === stepIdx) renderStep();
+  coachingFeedback[stepIdx] = feedback[stepIdx](r, choiceType);
 }
 
-// ── NAVIGATION ────────────────────────────────────────────────────────────
-function nextStep() {
+function nextStep(){
   currentStep++;
-  if (currentStep >= steps.length) {
-    showScorecard();
-  } else {
-    renderStep();
-  }
+  if(currentStep >= steps.length){ showScorecard(); } else { renderStep(); }
 }
 
-function goBack() {
+function goBack(){
   currentStep--;
   renderStep();
 }
 
-// ── SCORECARD ─────────────────────────────────────────────────────────────
-function showScorecard() {
+function showScorecard(){
   $("sim-screen").classList.add("hidden");
-  const totalPts = choicePoints.reduce((a,b) => a + (b||0), 0);
-  const maxPts = steps.length * 2;
-  const pct = Math.round((totalPts / maxPts) * 100);
+  var totalPts = choicePoints.reduce(function(a,b){ return a + (b||0); }, 0);
+  var maxPts = steps.length * 2;
+  var pct = Math.round((totalPts / maxPts) * 100);
+  var msg = pct >= 90 ? "Outstanding work. You communicated ROI clearly and consultatively throughout the entire call. Marcus would remember this conversation." : pct >= 65 ? "Solid effort. You made several strong moves and showed real sales instincts. Review the coaching tips on the moments you missed." : "Good first attempt — this is exactly what practice is for. Revisit the scenario, try the choices you did not pick, and watch how the conversation changes.";
 
-  let msg = "";
-  if (pct >= 90) msg = "Outstanding work. You communicated ROI clearly and consultatively throughout the entire call. Marcus would remember this conversation.";
-  else if (pct >= 65) msg = "Solid effort. You made several strong moves and showed real sales instincts. Review the coaching tips on the moments you missed.";
-  else msg = "Good first attempt — this is exactly what practice is for. Revisit the scenario, try the choices you didn't pick, and watch how the conversation changes.";
-
-  let tableRows = "";
-  steps.forEach((s, i) => {
-    const pts = choicePoints[i] || 0;
-    const chosen = selectedChoices[i];
-    const optLabel = chosen !== undefined ? `Option ${s.choices[chosen].label}` : "—";
-    const cls = pts === 2 ? "full" : pts === 1 ? "half" : "zero";
-    const ptsLabel = pts === 2 ? "2 / 2" : pts === 1 ? "1 / 2" : "0 / 2";
-    tableRows += `<tr>
-      <td>${s.context.split("—").pop().trim()}</td>
-      <td>${optLabel}</td>
-      <td class="pts ${cls}">${ptsLabel}</td>
-    </tr>`;
+  var tableRows = "";
+  steps.forEach(function(s,i){
+    var pts = choicePoints[i] || 0;
+    var chosen = selectedChoices[i];
+    var optLabel = chosen !== undefined ? "Option " + s.choices[chosen].label : "—";
+    var cls = pts === 2 ? "full" : pts === 1 ? "half" : "zero";
+    var ptsLabel = pts === 2 ? "2 / 2" : pts === 1 ? "1 / 2" : "0 / 2";
+    tableRows += "<tr><td>" + s.context.split("—").pop().trim() + "</td><td>" + optLabel + "</td><td class='pts " + cls + "'>" + ptsLabel + "</td></tr>";
   });
 
-  let frRows = "";
-  steps.forEach((s, i) => {
-    frRows += `<div class="frs-item">
-      <div class="frs-q">Situation ${i+1}: ${s.freeQ}</div>
-      <div class="frs-a">"${freeResponses[i] || '(no response submitted)'}"</div>
-    </div>`;
+  var frRows = "";
+  steps.forEach(function(s,i){
+    frRows += '<div class="frs-item"><div class="frs-q">Situation ' + (i+1) + ': ' + s.freeQ + '</div><div class="frs-a">' + (freeResponses[i] || "(no response submitted)") + '</div></div>';
   });
 
-  const sc = $("scorecard");
-  sc.innerHTML = `
-    <div class="score-header">
-      <h2>Your Scorecard</h2>
-      <div class="score-pct">${pct}%</div>
-      <p class="score-msg">${msg}</p>
-    </div>
+  var sc = $("scorecard");
+  sc.innerHTML = '<div class="score-header"><h2>Your Scorecard</h2><div class="score-pct">' + pct + '%</div><p class="score-msg">' + msg + '</p></div>'
+    + '<table class="scorecard-table"><thead><tr><th>Situation</th><th>Your choice</th><th style="text-align:center;">Points</th></tr></thead><tbody>' + tableRows + '</tbody></table>'
+    + '<div class="free-response-summary"><div class="frs-title">Your written responses</div>' + frRows + '</div>'
+    + '<div class="nav-row" style="flex-wrap:wrap;gap:10px;">'
+    + '<button class="btn-nav" onclick="restartSim()">&larr; Retry simulation</button>'
+    + '<button class="btn-nav primary" id="copy-btn" onclick="copyResults()">Copy results to share &nearr;</button>'
+    + '</div>'
+    + '<p style="font-size:12px;color:var(--ink-3);margin-top:.75rem;text-align:center;">Your results have been automatically recorded for your instructor.</p>';
 
-    <table class="scorecard-table">
-      <thead>
-        <tr>
-          <th>Situation</th>
-          <th>Your choice</th>
-          <th style="text-align:center;">Points</th>
-        </tr>
-      </thead>
-      <tbody>${tableRows}</tbody>
-    </table>
-
-    <div class="free-response-summary">
-      <div class="frs-title">Your written responses</div>
-      ${frRows}
-    </div>
-
-    <div class="nav-row" style="flex-wrap:wrap; gap:10px;">
-      <button class="btn-nav" onclick="restartSim()">← Retry simulation</button>
-      <button class="btn-nav primary" onclick="saveToSheets()">
-        <span id="save-spinner" class="hidden spinner"></span>
-        Save to instructor gradebook
-      </button>
-    </div>
-  `;
   sc.classList.remove("hidden");
-
-  if (pct >= 65) fireConfetti();
-  saveToSheets(true);
+  if(pct >= 65) fireConfetti();
+  saveToSheets();
 }
 
-// ── SHEETS ────────────────────────────────────────────────────────────────
-async function saveToSheets(silent = false) {
-  if (!silent) {
-    $("save-spinner")?.classList.remove("hidden");
-  }
-
-  const totalPts = choicePoints.reduce((a,b) => a + (b||0), 0);
-  const maxPts = steps.length * 2;
-  const pct = Math.round((totalPts / maxPts) * 100);
-
-  const payload = {
-    learnerName,
+function saveToSheets(){
+  var totalPts = choicePoints.reduce(function(a,b){ return a + (b||0); }, 0);
+  var maxPts = steps.length * 2;
+  var pct = Math.round((totalPts / maxPts) * 100);
+  var payload = {
+    learnerName: learnerName,
     timestamp: new Date().toISOString(),
     score: pct,
     totalPoints: totalPts,
     maxPoints: maxPts,
-    choices: steps.map((s, i) => ({
-      situation: s.context,
-      choiceLabel: selectedChoices[i] !== undefined ? s.choices[selectedChoices[i]].label : "",
-      choiceText: selectedChoices[i] !== undefined ? s.choices[selectedChoices[i]].text : "",
-      points: choicePoints[i] || 0
-    })),
-    freeResponses: steps.map((s, i) => ({
-      question: s.freeQ,
-      response: freeResponses[i] || "",
-      coaching: coachingFeedback[i] || ""
-    }))
+    choices: steps.map(function(s,i){ return { situation: s.context, choiceLabel: selectedChoices[i] !== undefined ? s.choices[selectedChoices[i]].label : "", choiceText: selectedChoices[i] !== undefined ? s.choices[selectedChoices[i]].text : "", points: choicePoints[i] || 0 }; }),
+    freeResponses: steps.map(function(s,i){ return { question: s.freeQ, response: freeResponses[i] || "", coaching: coachingFeedback[i] || "" }; })
   };
-
-  try {
-    if (WEBHOOK_URL !== "YOUR_APPS_SCRIPT_WEBHOOK_URL_HERE") {
-      await fetch(WEBHOOK_URL, {
-        method: "POST",
-        mode: "no-cors",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload)
-      });
-    }
-    if (!silent) showToast("✓ Saved to gradebook");
-  } catch(e) {
-    if (!silent) showToast("Could not save — check webhook URL");
-  }
-
-  $("save-spinner")?.classList.add("hidden");
+  fetch(WEBHOOK_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) }).catch(function(e){ console.warn("Sheet save failed:", e); });
 }
 
-// ── CONFETTI ──────────────────────────────────────────────────────────────
-function fireConfetti() {
-  const canvas = $("confetti-canvas");
-  const ctx = canvas.getContext("2d");
-  canvas.width = window.innerWidth;
-  canvas.height = window.innerHeight;
-
-  const colors = ["#2a5caa","#1a6e40","#e8ad18","#c0392b","#8e44ad","#e67e22"];
-  const particles = Array.from({length: 160}, () => ({
-    x: Math.random() * canvas.width,
-    y: Math.random() * -canvas.height,
-    r: Math.random() * 7 + 4,
-    d: Math.random() * 4 + 2,
-    color: colors[Math.floor(Math.random() * colors.length)],
-    tilt: Math.random() * 10 - 5,
-    tiltAngle: 0,
-    tiltSpeed: Math.random() * 0.07 + 0.05
-  }));
-
-  let frame = 0;
-  function draw() {
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    particles.forEach(p => {
-      ctx.beginPath();
-      ctx.lineWidth = p.r / 2;
-      ctx.strokeStyle = p.color;
-      ctx.moveTo(p.x + p.tilt + p.r / 4, p.y);
-      ctx.lineTo(p.x + p.tilt, p.y + p.tilt + p.r / 4);
-      ctx.stroke();
-    });
-    update();
-    frame++;
-    if (frame < 260) requestAnimationFrame(draw);
-    else ctx.clearRect(0, 0, canvas.width, canvas.height);
-  }
-
-  function update() {
-    particles.forEach(p => {
-      p.tiltAngle += p.tiltSpeed;
-      p.y += (Math.cos(p.d) + p.r / 10);
-      p.x += Math.sin(frame / 20) * 1.5;
-      p.tilt = Math.sin(p.tiltAngle) * 12;
-      if (p.y > canvas.height) {
-        p.x = Math.random() * canvas.width;
-        p.y = -10;
-      }
-    });
-  }
-  draw();
+function copyResults(){
+  var totalPts = choicePoints.reduce(function(a,b){ return a + (b||0); }, 0);
+  var maxPts = steps.length * 2;
+  var pct = Math.round((totalPts / maxPts) * 100);
+  var text = "ROI Simulation Results — " + learnerName + "\nScore: " + pct + "% (" + totalPts + "/" + maxPts + " points)\n\nMULTIPLE CHOICE RESPONSES\n";
+  steps.forEach(function(s,i){
+    var chosen = selectedChoices[i];
+    var pts = choicePoints[i] || 0;
+    text += "\nSituation " + (i+1) + ": " + s.context + "\nChoice: Option " + (chosen !== undefined ? s.choices[chosen].label : "—") + "\nPoints: " + pts + "/2\n";
+  });
+  text += "\nWRITTEN RESPONSES\n";
+  steps.forEach(function(s,i){
+    text += "\nQ" + (i+1) + ": " + s.freeQ + "\nResponse: " + (freeResponses[i] || "(no response)") + "\n";
+    if(coachingFeedback[i]) text += "Coaching: " + coachingFeedback[i] + "\n";
+  });
+  navigator.clipboard.writeText(text).then(function(){
+    var btn = document.getElementById("copy-btn");
+    if(btn){ btn.textContent = "Copied! ✓"; setTimeout(function(){ btn.textContent = "Copy results to share ↗"; }, 2500); }
+  }).catch(function(){ alert("Please select and copy the scorecard manually."); });
 }
 
-// ── RESTART ───────────────────────────────────────────────────────────────
-function restartSim() {
-  currentStep = 0;
-  selectedChoices = [];
-  freeResponses = [];
-  coachingFeedback = [];
-  choicePoints = [];
-  freeResponseSubmitted = [];
+function restartSim(){
+  currentStep = 0; selectedChoices = []; freeResponses = []; coachingFeedback = []; choicePoints = []; freeResponseSubmitted = [];
   $("scorecard").classList.add("hidden");
   $("sim-screen").classList.remove("hidden");
   $("prog-fill").style.width = "0%";
   renderStep();
+}
+
+function fireConfetti(){
+  var canvas = $("confetti-canvas");
+  var ctx = canvas.getContext("2d");
+  canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+  var colors = ["#2a5caa","#1a6e40","#e8ad18","#c0392b","#8e44ad","#e67e22"];
+  var particles = [];
+  for(var i = 0; i < 160; i++){
+    particles.push({ x: Math.random()*canvas.width, y: Math.random()*-canvas.height, r: Math.random()*7+4, d: Math.random()*4+2, color: colors[Math.floor(Math.random()*colors.length)], tilt: Math.random()*10-5, tiltAngle: 0, tiltSpeed: Math.random()*.07+.05 });
+  }
+  var frame = 0;
+  function draw(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    particles.forEach(function(p){ ctx.beginPath(); ctx.lineWidth = p.r/2; ctx.strokeStyle = p.color; ctx.moveTo(p.x+p.tilt+p.r/4,p.y); ctx.lineTo(p.x+p.tilt,p.y+p.tilt+p.r/4); ctx.stroke(); });
+    particles.forEach(function(p){ p.tiltAngle += p.tiltSpeed; p.y += (Math.cos(p.d)+p.r/10); p.x += Math.sin(frame/20)*1.5; p.tilt = Math.sin(p.tiltAngle)*12; if(p.y > canvas.height){ p.x = Math.random()*canvas.width; p.y = -10; } });
+    frame++;
+    if(frame < 260) requestAnimationFrame(draw); else ctx.clearRect(0,0,canvas.width,canvas.height);
+  }
+  draw();
 }
 </script>
 </body>
