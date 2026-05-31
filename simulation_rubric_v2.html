@@ -1,0 +1,164 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#1a1a1a;--ink-2:#4a4a4a;--ink-3:#888;
+  --surface:#ffffff;--surface-2:#f5f4f1;--surface-3:#ede9e3;
+  --accent:#2a5caa;--accent-lt:#e8eef8;
+  --success:#1a6e40;--success-lt:#e6f4ec;
+  --warn:#7a4f00;--warn-lt:#fdf3e0;
+  --danger:#8b1a1a;--danger-lt:#fdeaea;
+  --border:#ddd8d0;--radius:10px;--radius-lg:16px;
+  --serif:"DM Serif Display",Georgia,serif;
+  --sans:"DM Sans",system-ui,sans-serif;
+}
+body{font-family:var(--sans);background:var(--surface-2);color:var(--ink);padding:2rem 1.25rem}
+.shell{max-width:720px;margin:0 auto}
+
+.intro-tag{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);background:var(--accent-lt);padding:4px 14px;border-radius:20px;margin-bottom:1.25rem}
+.page-title{font-family:var(--serif);font-size:clamp(1.6rem,4vw,2.2rem);color:var(--ink);line-height:1.2;margin-bottom:.75rem}
+.page-title em{font-style:italic;color:var(--accent)}
+.page-desc{font-size:14px;color:var(--ink-2);line-height:1.7;margin-bottom:1.5rem;max-width:580px}
+
+.format-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:1.75rem}
+.format-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:.9rem 1rem}
+.fc-icon{font-size:20px;margin-bottom:5px}
+.fc-title{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-3);margin-bottom:2px}
+.fc-val{font-size:13px;font-weight:500;color:var(--ink)}
+
+.section-label{font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-3);margin-bottom:1rem;padding-bottom:.5rem;border-bottom:1px solid var(--border)}
+
+.rubric-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.25rem;margin-bottom:1.5rem}
+
+.levels-row{display:grid;grid-template-columns:160px repeat(3,1fr);gap:0;margin-bottom:.5rem}
+.level-head{text-align:center;padding:0 6px 10px}
+.level-dot{width:10px;height:10px;border-radius:50%;margin:0 auto 5px}
+.level-name{font-size:11px;font-weight:600;color:var(--ink-3)}
+.level-pts{font-size:11px;color:var(--ink-3);margin-top:1px}
+.d-good{background:#1a6e40}
+.d-ok{background:#e8ad18}
+.d-bad{background:#8b1a1a}
+
+.cat-row{display:grid;grid-template-columns:160px repeat(3,1fr);gap:0;border-top:1px solid var(--border);padding:12px 0;align-items:start}
+.cat-name{font-size:12px;font-weight:600;color:var(--ink);padding-right:12px;padding-top:2px;line-height:1.4}
+.cat-cell{text-align:center;padding:0 6px}
+.cell-dot{width:8px;height:8px;border-radius:50%;margin:0 auto 5px}
+.cell-text{font-size:11px;color:var(--ink-2);line-height:1.45}
+
+.scoring-row{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;margin-top:1.25rem;padding-top:1.25rem;border-top:1px solid var(--border)}
+.score-group-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--ink-3);margin-bottom:8px}
+.score-item{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.score-item-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.score-item-text{font-size:12px;color:var(--ink)}
+.score-item-range{font-size:12px;color:var(--ink-3);margin-left:auto}
+.total-num{font-size:2.5rem;font-weight:700;color:var(--accent);line-height:1}
+.total-sub{font-size:12px;color:var(--ink-3);margin-top:3px}
+
+.note-box{background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius);padding:.85rem 1rem;font-size:12px;color:var(--ink-2);line-height:1.65;margin-top:1rem}
+.note-box strong{color:var(--ink)}
+</style>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+
+<div class="shell">
+
+  <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.75rem 1.5rem;margin-bottom:1.5rem">
+    <div class="intro-tag">Module 3 &middot; Sales Onboarding</div>
+    <div class="page-title">Your First Client Call:<br><em>Communicating ROI</em></div>
+    <p class="page-desc">You are about to step into a live client conversation with Marcus, a skeptical but open-minded operations manager. Make real decisions, get coaching on every response, and see how your choices shape the outcome.</p>
+
+    <div class="format-cards">
+      <div class="format-card">
+        <div class="fc-icon">&#128172;</div>
+        <div class="fc-title">Format</div>
+        <div class="fc-val">Choose your response + write your own</div>
+      </div>
+      <div class="format-card">
+        <div class="fc-icon">&#127919;</div>
+        <div class="fc-title">Situations</div>
+        <div class="fc-val">4 real client moments</div>
+      </div>
+      <div class="format-card">
+        <div class="fc-icon">&#128172;</div>
+        <div class="fc-title">Coaching</div>
+        <div class="fc-val">Feedback on every response</div>
+      </div>
+      <div class="format-card">
+        <div class="fc-icon">&#128202;</div>
+        <div class="fc-title">Scorecard</div>
+        <div class="fc-val">Full results at the end</div>
+      </div>
+    </div>
+
+    <div class="section-label">Simulation rubric</div>
+
+    <div class="rubric-card">
+      <div class="levels-row">
+        <div></div>
+        <div class="level-head">
+          <div class="level-dot d-good"></div>
+          <div class="level-name">Strong move</div>
+          <div class="level-pts">2 pts</div>
+        </div>
+        <div class="level-head">
+          <div class="level-dot d-ok"></div>
+          <div class="level-name">Partial credit</div>
+          <div class="level-pts">1 pt</div>
+        </div>
+        <div class="level-head">
+          <div class="level-dot d-bad"></div>
+          <div class="level-name">Missed the mark</div>
+          <div class="level-pts">0 pts</div>
+        </div>
+      </div>
+
+      <div class="cat-row">
+        <div class="cat-name">Situation 1<br><span style="font-weight:400;color:var(--ink-3);font-size:11px">Opening &amp; cost concern</span></div>
+        <div class="cat-cell"><div class="cell-dot d-good"></div><div class="cell-text">Validates concern; pivots to value or discovery</div></div>
+        <div class="cat-cell"><div class="cell-dot d-ok"></div><div class="cell-text">Not applicable for this situation</div></div>
+        <div class="cat-cell"><div class="cell-dot d-bad"></div><div class="cell-text">Jumps to pricing or competitor comparison</div></div>
+      </div>
+
+      <div class="cat-row">
+        <div class="cat-name">Situation 2<br><span style="font-weight:400;color:var(--ink-3);font-size:11px">Connecting value to pain</span></div>
+        <div class="cat-cell"><div class="cell-dot d-good"></div><div class="cell-text">Links solution directly to stated pain or asks client to quantify</div></div>
+        <div class="cat-cell"><div class="cell-dot d-ok"></div><div class="cell-text">Lists features without tying to specific problem</div></div>
+        <div class="cat-cell"><div class="cell-dot d-bad"></div><div class="cell-text">Not applicable for this situation</div></div>
+      </div>
+
+      <div class="cat-row">
+        <div class="cat-name">Situation 3<br><span style="font-weight:400;color:var(--ink-3);font-size:11px">Internal justification</span></div>
+        <div class="cat-cell"><div class="cell-dot d-good"></div><div class="cell-text">Walks through cost-of-inaction math or offers a leave-behind</div></div>
+        <div class="cat-cell"><div class="cell-dot d-ok"></div><div class="cell-text">Not applicable for this situation</div></div>
+        <div class="cat-cell"><div class="cell-dot d-bad"></div><div class="cell-text">Offers discount before establishing value</div></div>
+      </div>
+
+      <div class="cat-row">
+        <div class="cat-name">Situation 4<br><span style="font-weight:400;color:var(--ink-3);font-size:11px">Risk objection</span></div>
+        <div class="cat-cell"><div class="cell-dot d-good"></div><div class="cell-text">Acknowledges past failure risk; gives specific process or asks discovery question</div></div>
+        <div class="cat-cell"><div class="cell-dot d-ok"></div><div class="cell-text">Not applicable for this situation</div></div>
+        <div class="cat-cell"><div class="cell-dot d-bad"></div><div class="cell-text">Offers vague reassurance with no specifics</div></div>
+      </div>
+
+      <div class="scoring-row">
+        <div>
+          <div class="score-group-label">Score guide</div>
+          <div class="score-item"><div class="score-item-dot" style="background:#1a6e40"></div><div class="score-item-text">Distinguished</div><div class="score-item-range">90–100%</div></div>
+          <div class="score-item"><div class="score-item-dot" style="background:#2a5caa"></div><div class="score-item-text">Proficient</div><div class="score-item-range">65–89%</div></div>
+          <div class="score-item"><div class="score-item-dot" style="background:#8b1a1a"></div><div class="score-item-text">Needs practice</div><div class="score-item-range">Below 65%</div></div>
+        </div>
+        <div>
+          <div class="score-group-label">Total possible</div>
+          <div class="total-num">8 pts</div>
+          <div class="total-sub">4 situations &times; 2 points each</div>
+        </div>
+      </div>
+
+      <div class="note-box">
+        <strong>About free responses:</strong> Written responses receive personalized coaching feedback after each situation but are not scored numerically. Use them to practice putting consultative selling language into your own words.
+      </div>
+    </div>
+
+  </div>
+
+</div>
